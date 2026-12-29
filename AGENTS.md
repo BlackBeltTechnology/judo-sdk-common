@@ -42,7 +42,7 @@ What the POM contributes instead of submodules:
 | `maven-bundle-plugin` (`extensions=true`) | Packages as OSGi bundle. `Export-Package: hu.blackbelt.judo.sdk*;version=${project.version}`; `Import-Package` prepends `${osgi-default-import}` (OSGi framework `[1.8,2.0)`, `javax.annotation` `[1.0,2)`, Gson `[2.1,3)`, SLF4J `[1.6,3)`, `!lombok`) then `*`. |
 | `flatten-maven-plugin` 1.3.0 | `resolveCiFriendliesOnly` at `process-resources`, so `${revision}` resolves into the deployed POM; cleaned at `clean`. |
 | `lombok-maven-plugin` | `delombok` at `generate-sources` into `target/delombok` (`addOutputDirectory=false` — feeds JavaDoc, not compilation). |
-| `jacoco-maven-plugin` 0.8.12 | `prepare-agent` into `${jacoco.agent}`, consumed by the Surefire `argLine`; `report` bound by default. |
+| `jacoco-maven-plugin` 0.8.16 | `prepare-agent` into `${jacoco.agent}`, consumed by the Surefire `argLine`; `report` bound by default. |
 | `maven-javadoc-plugin` 3.4.1 | Attaches `javadoc` jar; registers EMF custom tags `@model`, `@generated`, `@ordered`, `@param`. |
 | `maven-surefire-plugin` 3.5.1 | `trimStackTrace=false`; points `logback.configurationFile` at `${logback-test-config}`; supplies the `--add-opens` JVM args below. |
 | `dependencyManagement` import | `fr.jmini.ecentral:eclipse-platform-dependencies:4.18` (pom import) governs the EMF/Eclipse versions. |
@@ -137,7 +137,7 @@ mvn license:update-file-header -Pupdate-source-code-license
 - **Java 21** — language level for source and target
 - **Eclipse EMF 2.21.0** — `EClass`, `EReference` for metamodel representation
 - **OSGi 6.0.0** — bundle packaging, declarative services
-- **Lombok 1.18.34** — boilerplate reduction (provided scope)
+- **Lombok 1.18.48** — boilerplate reduction (provided scope)
 - **Gson 2.9.1** — JSON processing (provided scope, exported via OSGi)
 - **Google Guava 30.0-jre** — collection utilities
 
@@ -148,9 +148,9 @@ mvn license:update-file-header -Pupdate-source-code-license
 ### Build & Quality
 - **Maven 3.9.4** with Maven Wrapper (`mvnw`)
 - **JUnit 5 Jupiter 5.9.1** — unit testing
-- **Mockito 4.8.0** — mocking framework
+- **Mockito 5.25.0** — mocking framework
 - **Hamcrest 2.2** — assertion matchers
-- **JaCoCo 0.8.12** — code coverage
+- **JaCoCo 0.8.16** — code coverage
 - **SonarQube** — static analysis via `sonar-maven-plugin 3.9.1.2184`
 - **Felix maven-bundle-plugin 5.1.8** — OSGi bundle packaging
 - **flatten-maven-plugin 1.3.0** — CI-friendly version resolution
