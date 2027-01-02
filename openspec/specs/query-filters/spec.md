@@ -57,6 +57,12 @@ Filters use private constructors and expose static factory methods (e.g., `Strin
 - **WHEN** `StringFilter.equalTo("say \"hi\"")` is created
 - **THEN** `getValueAsString()` SHALL return the value with escaped inner quotes
 
+#### Scenario: Backslash escaping
+- **GIVEN** a string value containing backslashes
+- **WHEN** `StringFilter.equalTo("C:\\temp")` is created
+- **THEN** `getValueAsString()` SHALL return the value with every backslash doubled
+- **AND** backslashes SHALL be escaped before the quotes
+
 #### Scenario: Case-insensitive like
 - **WHEN** `StringFilter.ilike("%pattern%")` is created
 - **THEN** `getOperation()` SHALL return `StringOperation.ILIKE` with a function-style pattern

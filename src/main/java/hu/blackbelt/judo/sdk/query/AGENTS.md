@@ -13,7 +13,7 @@ Typed filter and operation values for JUDO query expressions. Each `Filter` rend
 | `NumberFilter.java` | Numeric filter over `Number` with six factories mapped to `NumericOperation`. `getValueAsString` returns `value.toString()`, unquoted and unformatted. |
 | `NumericOperation.java` | Enum with six comparison operators: `<`, `<=`, `>`, `>=`, `==`, `!=`. `getPattern` returns `({0} op {1})`. |
 | `Operation.java` | Interface with `getPattern()` only. Implemented by every operation enum in this package. |
-| `StringFilter.java` | String filter with comparison, `matches`, `like` and `ilike` factories. `getValueAsString` escapes `"` but not backslashes, so a value ending in a backslash gives a broken literal. A null value fails with NPE. |
+| `StringFilter.java` | String filter with comparison, `matches`, `like` and `ilike` factories. `getValueAsString` escapes backslashes first, then `"`, so every value is compared as it is. See change: JNG-6594. A null value fails with NPE. |
 | `StringOperation.java` | Enum with comparison operators and the function operators `matches`, `like` and `ilike`. `getPattern` renders function operators as ({0})!op({1}) and the others infix. |
 | `TimeFilter.java` | Time filter over `LocalTime` with six factories mapped to `NumericOperation`. `getValueAsString` formats with `ISO_LOCAL_TIME` in backticks. Imports `OffsetDateTime` without using it. |
 | `TimestampFilter.java` | Timestamp filter over `LocalDateTime`, with `OffsetDateTime` overloads that convert to a UTC `LocalDateTime` first. `getValueAsString` formats with `ISO_LOCAL_DATE_TIME` in backticks. |

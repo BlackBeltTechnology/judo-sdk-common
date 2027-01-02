@@ -73,6 +73,7 @@ public class StringFilter implements Filter {
 
     @Override
     public String getValueAsString() {
-        return '"' + value.replace("\"", "\\\"") + '"';
+        // The backslash has to be escaped first, otherwise the value can end the text literal and change the expression.
+        return '"' + value.replace("\\", "\\\\").replace("\"", "\\\"") + '"';
     }
 }
